@@ -3,4 +3,9 @@
     <string name="imageDescription">imageDescription</string>
     <string name="testText">testText</string>
     <string name="title">Volume of area calculator</string>
+    <string name="sphereVolumeTitle">Sphere Volume</string>
+    <string name="sphereRadiusHint">Please enter the sphere radius</string>
+    <string name="result">Result</string>
+    <string name="calculate">Calculate</string>
+    <string name="cubePower">m^3</string>
 </resources>

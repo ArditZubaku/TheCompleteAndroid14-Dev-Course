@@ -1,9 +1,9 @@
 package com.zubaku.volumeofarea;
 
-import androidx.appcompat.app.AppCompatActivity;
+import android.content.Intent;
 import android.os.Bundle;
 import android.widget.GridView;
-
+import androidx.appcompat.app.AppCompatActivity;
 import java.util.ArrayList;
 
 public class MainActivity extends AppCompatActivity {
@@ -30,5 +30,10 @@ public class MainActivity extends AppCompatActivity {
     adapter = new CustomAdapter(shapeArrayList, getApplicationContext());
     gridView.setAdapter(adapter);
     gridView.setNumColumns(2);
+    gridView.setOnItemClickListener(
+        (parent, view, position, id) -> {
+          Intent intent = new Intent(this, Sphere.class);
+          startActivity(intent);
+        });
   }
 }
