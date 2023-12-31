@@ -16,12 +16,10 @@ import java.util.Objects;
 
 // Class responsible for creating the view for each item and binding the data to it
 public class CustomAdapter extends ArrayAdapter<Shape> {
-  private ArrayList<Shape> shapeArrayList;
   Context context;
 
   public CustomAdapter(ArrayList<Shape> shapeArrayList, Context context) {
     super(context, R.layout.grid_item_layout, shapeArrayList);
-    this.shapeArrayList = shapeArrayList;
     this.context = context;
   }
 

@@ -2,4 +2,5 @@
     <string name="app_name">VolumeOfArea</string>
     <string name="imageDescription">imageDescription</string>
     <string name="testText">testText</string>
+    <string name="title">Volume of area calculator</string>
 </resources>
