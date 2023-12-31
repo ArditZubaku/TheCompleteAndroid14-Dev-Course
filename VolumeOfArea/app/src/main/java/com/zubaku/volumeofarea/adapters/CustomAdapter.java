@@ -1,4 +1,4 @@
-package com.zubaku.volumeofarea;
+package com.zubaku.volumeofarea.adapters;
 
 import android.content.Context;
 import android.view.LayoutInflater;
@@ -10,6 +10,9 @@ import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+
+import com.zubaku.volumeofarea.R;
+import com.zubaku.volumeofarea.models.Shape;
 
 import java.util.ArrayList;
 import java.util.Objects;

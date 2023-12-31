@@ -1,9 +1,12 @@
-package com.zubaku.volumeofarea;
+package com.zubaku.volumeofarea.activities;
 
 import android.content.Intent;
 import android.os.Bundle;
 import android.widget.GridView;
 import androidx.appcompat.app.AppCompatActivity;
+import com.zubaku.volumeofarea.R;
+import com.zubaku.volumeofarea.adapters.CustomAdapter;
+import com.zubaku.volumeofarea.models.Shape;
 import java.util.ArrayList;
 
 public class MainActivity extends AppCompatActivity {
@@ -20,6 +23,8 @@ public class MainActivity extends AppCompatActivity {
   protected void onCreate(Bundle savedInstanceState) {
     super.onCreate(savedInstanceState);
     setContentView(R.layout.activity_main);
+
+    setContentView(R.layout.activity_main);
     gridView = findViewById(R.id.gridView);
     shapeArrayList = new ArrayList<>();
     shapeArrayList.add(new Shape(R.drawable.cube, "Cube"));
@@ -32,8 +37,23 @@ public class MainActivity extends AppCompatActivity {
     gridView.setNumColumns(2);
     gridView.setOnItemClickListener(
         (parent, view, position, id) -> {
-          Intent intent = new Intent(this, Sphere.class);
-          startActivity(intent);
+          Shape selectedShape = shapeArrayList.get(position);
+          startShapeActivity(selectedShape);
         });
+  }
+
+  private void startShapeActivity(Shape shape) {
+    Class<?> activityClass;
+    switch (shape.getShapeName()) {
+      case "Cube" -> activityClass = Cube.class;
+      case "Cylinder" -> activityClass = Cylinder.class;
+      case "Prism" -> activityClass = Prism.class;
+      case "Sphere" -> activityClass = Sphere.class;
+      default -> {
+        return;
+      }
+    }
+    Intent intent = new Intent(this, activityClass);
+    startActivity(intent);
   }
 }

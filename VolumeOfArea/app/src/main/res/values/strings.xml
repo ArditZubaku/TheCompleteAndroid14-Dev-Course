@@ -8,4 +8,10 @@
     <string name="result">Result</string>
     <string name="calculate">Calculate</string>
     <string name="cubePower">m^3</string>
+    <string name="cubeVolumeTitle">Cube volume</string>
+    <string name="cubeEdgeHint">Please enter the cube edge</string>
+    <string name="cylinderVolumeTitle">Cylinder Volume</string>
+    <string name="cylinderRadiusHint">Please enter the cylinder radius</string>
+    <string name="cylinderHeightHint">Please enter the cylinder height</string>
+    <string name="skip">SKIP</string>
 </resources>

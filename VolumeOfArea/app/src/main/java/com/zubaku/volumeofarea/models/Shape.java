@@ -1,4 +1,4 @@
-package com.zubaku.volumeofarea;
+package com.zubaku.volumeofarea.models;
 
 import android.widget.ImageView;
 
