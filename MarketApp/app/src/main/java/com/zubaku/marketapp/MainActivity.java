@@ -2,6 +2,7 @@ package com.zubaku.marketapp;
 
 import android.os.Bundle;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.zubaku.marketapp.adapters.CustomAdapter;
@@ -38,6 +39,9 @@ public class MainActivity extends AppCompatActivity {
     itemList.add(item4);
     itemList.add(item5);
     itemList.add(item6);
+
+    LinearLayoutManager layoutManager = new LinearLayoutManager(this);
+    recyclerView.setLayoutManager(layoutManager);
 
     adapter = new CustomAdapter(itemList);
     recyclerView.setAdapter(adapter);

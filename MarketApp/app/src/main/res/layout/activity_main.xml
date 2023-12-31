@@ -11,7 +11,7 @@
     <ImageView
         android:id="@+id/imageHeader"
         android:layout_width="0dp"
-        android:layout_height="0dp"
+        android:layout_height="230dp"
         android:contentDescription="@string/header_image"
         android:src="@drawable/header"
         app:layout_constraintBottom_toTopOf="@+id/recyclerView"
@@ -21,10 +21,9 @@
 
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/recyclerView"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
         android:layout_marginTop="25sp"
-        android:layout_marginBottom="307dp"
         android:background="#283339"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
