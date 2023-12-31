@@ -1,5 +1,8 @@
 package com.zubaku.sportsapp.adapters;
 
+import android.graphics.RenderEffect;
+import android.graphics.Shader;
+import android.os.Build;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -32,8 +35,8 @@ public class CustomAdapter extends RecyclerView.Adapter<CustomAdapter.SportsView
     // Called for each item in the list and is responsible for binding data from the Sport object to
     // the views within the ViewHolder
     Sport sport = sportList.get(position);
-    holder.textView.setText(sport.getSport());
-    holder.imageView.setImageResource(sport.getImage());
+    holder.textView.setText(sport.sport());
+    holder.imageView.setImageResource(sport.image());
   }
 
   @Override
@@ -48,6 +51,10 @@ public class CustomAdapter extends RecyclerView.Adapter<CustomAdapter.SportsView
     public SportsViewHolder(@NonNull View itemView) {
       super(itemView);
       imageView = itemView.findViewById(R.id.imageViewCard);
+      if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+        imageView.setRenderEffect(
+            RenderEffect.createBlurEffect(10.0f, 10.0f, Shader.TileMode.CLAMP));
+      }
       textView = itemView.findViewById(R.id.textView);
     }
   }
