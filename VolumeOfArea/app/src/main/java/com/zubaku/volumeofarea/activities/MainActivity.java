@@ -3,6 +3,7 @@ package com.zubaku.volumeofarea.activities;
 import android.content.Intent;
 import android.os.Bundle;
 import android.widget.GridView;
+import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 import com.zubaku.volumeofarea.R;
 import com.zubaku.volumeofarea.adapters.CustomAdapter;
@@ -38,6 +39,7 @@ public class MainActivity extends AppCompatActivity {
     gridView.setOnItemClickListener(
         (parent, view, position, id) -> {
           Shape selectedShape = shapeArrayList.get(position);
+          Toast.makeText(this, selectedShape.getShapeName(), Toast.LENGTH_SHORT).show();
           startShapeActivity(selectedShape);
         });
   }

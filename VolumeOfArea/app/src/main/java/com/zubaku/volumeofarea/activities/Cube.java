@@ -15,7 +15,7 @@ public class Cube extends AppCompatActivity {
   @Override
   protected void onCreate(Bundle savedInstanceState) {
     super.onCreate(savedInstanceState);
-    setContentView(R.layout.activity_sphere);
+    setContentView(R.layout.activity_cube);
     cubeEditText = findViewById(R.id.cylinderEditText);
     cubeVolumeTitle = findViewById(R.id.sphereVolumeTitle);
     cubeVolumeResult = findViewById(R.id.cylinderVolumeResult);

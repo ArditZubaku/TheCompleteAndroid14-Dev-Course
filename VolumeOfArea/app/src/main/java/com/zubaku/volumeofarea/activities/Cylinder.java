@@ -15,7 +15,7 @@ public class Cylinder extends AppCompatActivity {
   @Override
   protected void onCreate(Bundle savedInstanceState) {
     super.onCreate(savedInstanceState);
-    setContentView(R.layout.activity_sphere);
+    setContentView(R.layout.activity_cylinder);
     cylinderEditText = findViewById(R.id.cylinderEditText);
     cylinderEditText2 = findViewById(R.id.cylinderEditText2);
     cylinderVolumeTitle = findViewById(R.id.sphereVolumeTitle);
