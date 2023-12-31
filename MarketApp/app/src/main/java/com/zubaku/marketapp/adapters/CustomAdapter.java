@@ -3,6 +3,9 @@ package com.zubaku.marketapp.adapters;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.ImageView;
+import android.widget.TextView;
+
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 import com.zubaku.marketapp.R;
@@ -26,16 +29,26 @@ public class CustomAdapter extends RecyclerView.Adapter<CustomAdapter.ViewHolder
   }
 
   @Override
-  public void onBindViewHolder(@NonNull ViewHolder holder, int position) {}
+  public void onBindViewHolder(@NonNull ViewHolder holder, int position) {
+    // Responsible for binding the data from the dataset to the views within the ViewHolder
+    Item item = itemList.get(position);
+  }
 
   @Override
   public int getItemCount() {
     return 0;
   }
 
+  // Holds references to the views within the item layout
   public static class ViewHolder extends RecyclerView.ViewHolder {
+    ImageView imageView;
+    TextView title, description;
     public ViewHolder(@NonNull View itemView) {
       super(itemView);
+      // You find the references only once, since inside constructor, and then use this class as a cache
+      imageView = itemView.findViewById(R.id.imageView);
+      title = itemView.findViewById(R.id.title);
+      description = itemView.findViewById(R.id.description);
     }
   }
 }
