@@ -1,8 +1,8 @@
 package com.zubaku.sportsapp.models;
 
 public class Sport {
-  String sport;
-  int image;
+  private String sport;
+  private int image;
 
   public Sport(String sport, int image) {
     this.sport = sport;
