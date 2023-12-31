@@ -18,7 +18,7 @@ public class Cylinder extends AppCompatActivity {
     setContentView(R.layout.activity_cylinder);
     cylinderEditText = findViewById(R.id.cylinderEditText);
     cylinderEditText2 = findViewById(R.id.cylinderEditText2);
-    cylinderVolumeTitle = findViewById(R.id.sphereVolumeTitle);
+    cylinderVolumeTitle = findViewById(R.id.cylinderVolumeTitle);
     cylinderVolumeResult = findViewById(R.id.cylinderVolumeResult);
     buttonCalculate = findViewById(R.id.buttonCalculate);
 
