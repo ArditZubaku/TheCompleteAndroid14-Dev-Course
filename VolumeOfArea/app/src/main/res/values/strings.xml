@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">VolumeOfArea</string>
+    <string name="imageDescription">imageDescription</string>
+    <string name="testText">testText</string>
+</resources>
