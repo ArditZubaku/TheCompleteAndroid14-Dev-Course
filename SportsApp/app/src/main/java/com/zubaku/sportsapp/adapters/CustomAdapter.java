@@ -10,12 +10,18 @@ import android.widget.ImageView;
 import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
+import com.zubaku.sportsapp.ItemClickListener;
 import com.zubaku.sportsapp.R;
 import com.zubaku.sportsapp.models.Sport;
 import java.util.List;
 
 public class CustomAdapter extends RecyclerView.Adapter<CustomAdapter.SportsViewHolder> {
   private final List<Sport> sportList;
+  private static ItemClickListener clickListener;
+
+  public void setClickListener(ItemClickListener clickListener) {
+    CustomAdapter.clickListener = clickListener;
+  }
 
   public CustomAdapter(List<Sport> sportList) {
     this.sportList = sportList;
@@ -44,7 +50,8 @@ public class CustomAdapter extends RecyclerView.Adapter<CustomAdapter.SportsView
     return sportList.size();
   }
 
-  public static class SportsViewHolder extends RecyclerView.ViewHolder {
+  public static class SportsViewHolder extends RecyclerView.ViewHolder
+      implements View.OnClickListener {
     ImageView imageView;
     TextView textView;
 
@@ -56,6 +63,14 @@ public class CustomAdapter extends RecyclerView.Adapter<CustomAdapter.SportsView
             RenderEffect.createBlurEffect(10.0f, 10.0f, Shader.TileMode.CLAMP));
       }
       textView = itemView.findViewById(R.id.textView);
+      itemView.setOnClickListener(this);
+    }
+
+    @Override
+    public void onClick(View v) {
+      if (clickListener != null) {
+        clickListener.onClick(v, getAdapterPosition());
+      }
     }
   }
 }
