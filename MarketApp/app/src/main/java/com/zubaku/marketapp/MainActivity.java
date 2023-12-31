@@ -1,16 +1,18 @@
 package com.zubaku.marketapp;
 
 import android.os.Bundle;
+import android.view.View;
+import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
-
 import com.zubaku.marketapp.adapters.CustomAdapter;
+import com.zubaku.marketapp.interfaces.ItemClickListener;
 import com.zubaku.marketapp.models.Item;
 import java.util.ArrayList;
 import java.util.List;
 
-public class MainActivity extends AppCompatActivity {
+public class MainActivity extends AppCompatActivity implements ItemClickListener {
   // 1. AdapterView -> RecyclerView
   RecyclerView recyclerView;
 
@@ -45,5 +47,12 @@ public class MainActivity extends AppCompatActivity {
 
     adapter = new CustomAdapter(itemList);
     recyclerView.setAdapter(adapter);
+    adapter.setClickListener(this);
+  }
+
+  @Override
+  public void onClick(View view, int position) {
+    Toast.makeText(this, "You chose" + itemList.get(position).getItemName(), Toast.LENGTH_SHORT)
+        .show();
   }
 }

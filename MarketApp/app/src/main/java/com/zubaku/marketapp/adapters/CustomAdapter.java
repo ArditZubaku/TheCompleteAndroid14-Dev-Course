@@ -8,11 +8,17 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 import com.zubaku.marketapp.R;
+import com.zubaku.marketapp.interfaces.ItemClickListener;
 import com.zubaku.marketapp.models.Item;
 import java.util.List;
 
 public class CustomAdapter extends RecyclerView.Adapter<CustomAdapter.ViewHolder> {
   private List<Item> itemList;
+  public ItemClickListener clickListener;
+
+  public void setClickListener(ItemClickListener clickListener) {
+    this.clickListener = clickListener;
+  }
 
   public CustomAdapter(List<Item> itemList) {
     this.itemList = itemList;
@@ -43,7 +49,7 @@ public class CustomAdapter extends RecyclerView.Adapter<CustomAdapter.ViewHolder
   }
 
   // Holds references to the views within the item layout
-  public static class ViewHolder extends RecyclerView.ViewHolder {
+  public class ViewHolder extends RecyclerView.ViewHolder implements View.OnClickListener {
     ImageView imageView;
     TextView title, description;
 
@@ -54,6 +60,14 @@ public class CustomAdapter extends RecyclerView.Adapter<CustomAdapter.ViewHolder
       imageView = itemView.findViewById(R.id.imageView);
       title = itemView.findViewById(R.id.title);
       description = itemView.findViewById(R.id.description);
+      itemView.setOnClickListener(this);
+    }
+
+    @Override
+    public void onClick(View v) {
+      if (clickListener != null) {
+        clickListener.onClick(v, getAdapterPosition());
+      }
     }
   }
 }

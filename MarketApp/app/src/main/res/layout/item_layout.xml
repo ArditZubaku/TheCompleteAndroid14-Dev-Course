@@ -6,9 +6,9 @@
 
     <ImageView
         android:id="@+id/imageView"
-        android:layout_width="120sp"
-        android:layout_height="120sp"
-        android:layout_marginStart="16dp"
+        android:layout_width="100sp"
+        android:layout_height="100sp"
+        android:layout_marginStart="16sp"
         android:layout_marginTop="16sp"
         android:layout_marginBottom="16sp"
         android:contentDescription="@string/imageDescription"
@@ -22,11 +22,13 @@
         android:id="@+id/title"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginStart="48dp"
-        android:layout_marginTop="16dp"
+        android:layout_marginStart="20sp"
+        android:layout_marginTop="16sp"
         android:text="@string/app_name"
         android:textColor="@color/white"
-        android:textSize="32sp"
+        android:textSize="25sp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.0"
         app:layout_constraintStart_toEndOf="@+id/imageView"
         app:layout_constraintTop_toTopOf="parent" />
 
@@ -34,10 +36,10 @@
         android:id="@+id/description"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
+        android:layout_marginTop="16sp"
         android:text="@string/imageDescription"
         android:textColor="@color/white"
-        android:textSize="20sp"
+        android:textSize="13sp"
         app:layout_constraintStart_toStartOf="@+id/title"
         app:layout_constraintTop_toBottomOf="@+id/title" />
 
