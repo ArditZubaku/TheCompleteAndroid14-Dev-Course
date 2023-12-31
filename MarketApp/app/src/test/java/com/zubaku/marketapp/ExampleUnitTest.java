@@ -1,4 +1,4 @@
-package com.zubaku.volumeofarea;
+package com.zubaku.marketapp;
 
 import org.junit.Test;
 

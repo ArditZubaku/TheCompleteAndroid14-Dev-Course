@@ -1,4 +1,4 @@
-package com.zubaku.volumeofarea;
+package com.zubaku.marketapp;
 
 import android.content.Context;
 import androidx.test.platform.app.InstrumentationRegistry;
@@ -20,6 +20,6 @@ public class ExampleInstrumentedTest {
   public void useAppContext() {
     // Context of the app under test.
     Context appContext = InstrumentationRegistry.getInstrumentation().getTargetContext();
-    assertEquals("com.zubaku.volumeofarea", appContext.getPackageName());
+    assertEquals("com.zubaku.marketapp", appContext.getPackageName());
   }
 }
