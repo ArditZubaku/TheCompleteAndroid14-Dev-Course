@@ -1,5 +1,6 @@
 package com.zubaku.fragments;
 
+import android.content.Context;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -35,5 +36,23 @@ public class FirstFragment extends Fragment {
         });
 
     return view;
+  }
+
+  @Override
+  public void onAttach(@NonNull Context context) {
+    super.onAttach(context);
+    Toast.makeText(context, "On Attach method is called", Toast.LENGTH_SHORT).show();
+  }
+
+  @Override
+  public void onCreate(@Nullable Bundle savedInstanceState) {
+    super.onCreate(savedInstanceState);
+    Toast.makeText(getActivity(), "On Create method is called", Toast.LENGTH_SHORT).show();
+  }
+
+  @Override
+  public void onResume() {
+    super.onResume();
+    Toast.makeText(getActivity(), "On Resume method is called", Toast.LENGTH_SHORT).show();
   }
 }
