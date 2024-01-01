@@ -23,8 +23,8 @@
 
     <Button
         android:id="@+id/startButton"
-        android:layout_width="101dp"
-        android:layout_height="0dp"
+        android:layout_width="167dp"
+        android:layout_height="73dp"
         android:layout_marginBottom="230dp"
         android:text="@string/start_service"
         app:layout_constraintBottom_toBottomOf="parent"
@@ -34,13 +34,15 @@
 
     <Button
         android:id="@+id/stopButton"
-        android:layout_width="97dp"
-        android:layout_height="0dp"
+        android:layout_width="150dp"
+        android:layout_height="73dp"
         android:layout_marginTop="192dp"
         android:layout_marginBottom="157dp"
         android:text="@string/stop_service"
         app:layout_constraintBottom_toTopOf="@+id/startButton"
         app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.498"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="0.666" />
 </androidx.constraintlayout.widget.ConstraintLayout>
