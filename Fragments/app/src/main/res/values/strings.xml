@@ -5,6 +5,6 @@
     <string name="first_fragment">First fragment</string>
     <string name="second_fragment">Second fragment</string>
     <string name="say_bye">Say bye!</string>
-    <string name="display_first_fragment">Display first fragment</string>
-    <string name="display_second_fragment">Display second fragment</string>
+    <string name="display_first_fragment">DisplayFirstFragment</string>
+    <string name="display_second_fragment">DisplaySecondFragment</string>
 </resources>

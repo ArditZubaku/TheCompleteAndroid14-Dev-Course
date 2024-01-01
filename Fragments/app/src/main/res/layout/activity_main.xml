@@ -15,34 +15,35 @@
         android:textSize="40sp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.486"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.051" />
+        app:layout_constraintVertical_bias="0.038" />
 
     <Button
         android:id="@+id/displayFirstFragmentButton"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginStart="2dp"
-        android:layout_marginTop="132dp"
-        android:layout_marginEnd="4dp"
+        android:layout_marginTop="108dp"
+        android:layout_marginEnd="12dp"
+        android:layout_marginBottom="18dp"
         android:text="@string/display_first_fragment"
-        app:layout_constraintEnd_toStartOf="@+id/displaySecondFragmentButton"
-        app:layout_constraintStart_toStartOf="parent"
+        android:textSize="20dp"
+        app:layout_constraintBottom_toTopOf="@+id/displaySecondFragmentButton"
+        app:layout_constraintEnd_toEndOf="@+id/displaySecondFragmentButton"
         app:layout_constraintTop_toTopOf="parent" />
 
     <Button
         android:id="@+id/displaySecondFragmentButton"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="132dp"
-        android:layout_marginBottom="113dp"
+        android:layout_marginBottom="42dp"
         android:text="@string/display_second_fragment"
+        android:textSize="20dp"
         app:layout_constraintBottom_toTopOf="@+id/frameLayout"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toEndOf="@+id/displayFirstFragmentButton"
-        app:layout_constraintTop_toTopOf="parent" />
+        app:layout_constraintHorizontal_bias="0.496"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/displayFirstFragmentButton" />
 
     <FrameLayout
         android:id="@+id/frameLayout"
@@ -53,7 +54,7 @@
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/displayFirstFragmentButton" />
+        app:layout_constraintTop_toBottomOf="@+id/displaySecondFragmentButton" />
 
 
 </androidx.constraintlayout.widget.ConstraintLayout>

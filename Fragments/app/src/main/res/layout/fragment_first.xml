@@ -9,13 +9,17 @@
         android:id="@+id/textFragment"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
+        android:background="#D00000"
         android:text="@string/first_fragment"
-        android:textSize="50sp" />
+        android:textColor="@color/white"
+        android:textSize="50dp" />
+
 
     <Button
         android:id="@+id/buttonFragment"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="100sp"
+        android:layout_marginStart="150dp"
+        android:layout_marginTop="100dp"
         android:text="@string/app_name" />
 </FrameLayout>
