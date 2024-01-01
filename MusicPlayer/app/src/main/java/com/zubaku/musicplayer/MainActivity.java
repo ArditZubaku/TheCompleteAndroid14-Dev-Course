@@ -1,9 +1,10 @@
 package com.zubaku.musicplayer;
 
-import androidx.appcompat.app.AppCompatActivity;
+import android.content.Intent;
 import android.os.Bundle;
 import android.widget.Button;
 import android.widget.TextView;
+import androidx.appcompat.app.AppCompatActivity;
 
 public class MainActivity extends AppCompatActivity {
   TextView textView;
@@ -18,6 +19,16 @@ public class MainActivity extends AppCompatActivity {
     startButton = findViewById(R.id.startButton);
     stopButton = findViewById(R.id.stopButton);
 
+    startButton.setOnClickListener(
+        v -> {
+          Intent serviceIntent = new Intent(getApplicationContext(), CustomService.class);
+          startService(serviceIntent);
+        });
 
+    stopButton.setOnClickListener(
+        v -> {
+          Intent serviceIntent = new Intent(getApplicationContext(), CustomService.class);
+          stopService(serviceIntent);
+        });
   }
 }
