@@ -10,7 +10,7 @@ import java.util.List;
 
 public class ViewPagerAdapter extends FragmentStateAdapter {
 
-  private List<Fragment> fragmentsList = new ArrayList<>();
+  private final List<Fragment> fragmentsList = new ArrayList<>();
 
   public ViewPagerAdapter(@NonNull FragmentManager fragmentManager, @NonNull Lifecycle lifecycle) {
     super(fragmentManager, lifecycle);
