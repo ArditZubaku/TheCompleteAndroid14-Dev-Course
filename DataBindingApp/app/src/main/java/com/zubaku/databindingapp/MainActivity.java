@@ -18,6 +18,7 @@ public class MainActivity extends AppCompatActivity {
 
     Person person = new Person("Test", "test.person@gmail.com");
 
+    // Binding/Two-way binding
     activityMainBinding = DataBindingUtil.setContentView(this, R.layout.activity_main);
     activityMainBinding.setPerson(person);
 

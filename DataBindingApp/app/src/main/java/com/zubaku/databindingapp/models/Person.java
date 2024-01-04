@@ -1,6 +1,10 @@
 package com.zubaku.databindingapp.models;
 
-public class Person {
+import androidx.databinding.BaseObservable;
+import androidx.databinding.Bindable;
+import com.zubaku.databindingapp.BR;
+
+public class Person extends BaseObservable {
   String name, email;
 
   public Person() {}
@@ -10,12 +14,14 @@ public class Person {
     this.email = email;
   }
 
+  @Bindable
   public String getName() {
     return name;
   }
 
   public void setName(String name) {
     this.name = name;
+    notifyPropertyChanged(BR.name);
   }
 
   public String getEmail() {
