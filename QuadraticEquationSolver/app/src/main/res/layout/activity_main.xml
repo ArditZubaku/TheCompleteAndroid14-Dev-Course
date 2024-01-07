@@ -3,6 +3,13 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools">
 
+    <data>
+
+        <variable
+            name="equation"
+            type="com.zubaku.quadraticequationsolver.Equation" />
+    </data>
+
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
@@ -12,12 +19,13 @@
         <EditText
             android:id="@+id/editText1"
             android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="300dp"
+            android:layout_height="50sp"
+            android:layout_marginStart="10sp"
+            android:layout_marginTop="404dp"
             android:hint="@string/enter_the_value_for_a"
             android:importantForAutofill="no"
-            android:inputType="numberDecimal"
-            android:padding="20sp"
+            android:inputType="numberSigned"
+            android:text="@={equation.a}"
             android:textColor="@color/white"
             android:textColorHint="#606060"
             app:layout_constraintEnd_toEndOf="parent"
@@ -28,12 +36,13 @@
         <EditText
             android:id="@+id/editText2"
             android:layout_width="0dp"
-            android:layout_height="wrap_content"
+            android:layout_height="50sp"
+            android:layout_marginStart="10sp"
             android:layout_marginTop="16dp"
             android:hint="@string/enter_the_value_for_b"
             android:importantForAutofill="no"
-            android:inputType="numberDecimal"
-            android:padding="20sp"
+            android:inputType="numberSigned"
+            android:text="@={equation.b}"
             android:textColor="@color/white"
             android:textColorHint="#606060"
             app:layout_constraintEnd_toEndOf="parent"
@@ -44,12 +53,13 @@
         <EditText
             android:id="@+id/editText3"
             android:layout_width="0dp"
-            android:layout_height="wrap_content"
+            android:layout_height="50sp"
+            android:layout_marginStart="10sp"
             android:layout_marginTop="16dp"
             android:hint="@string/enter_the_value_for_c"
             android:importantForAutofill="no"
-            android:inputType="numberDecimal"
-            android:padding="20sp"
+            android:inputType="numberSigned"
+            android:text="@={equation.c}"
             android:textColor="@color/white"
             android:textColorHint="#606060"
             app:layout_constraintEnd_toEndOf="parent"
@@ -62,6 +72,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="17dp"
+            android:onClick="@{equation::solveEquation}"
             android:text="@string/calculate"
             android:textSize="25sp"
             app:layout_constraintEnd_toEndOf="parent"
@@ -73,9 +84,8 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginBottom="56dp"
-            android:text="@string/app_name"
             android:textColor="@color/white"
-            android:textSize="32sp"
+            android:textSize="25sp"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent" />

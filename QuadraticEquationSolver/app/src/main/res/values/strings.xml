@@ -4,4 +4,5 @@
     <string name="enter_the_value_for_b">Enter the value for b</string>
     <string name="enter_the_value_for_c">Enter the value for c</string>
     <string name="calculate">Calculate</string>
+    <string name="no_real_roots_complex_roots">No real roots (complex roots)!</string>
 </resources>
