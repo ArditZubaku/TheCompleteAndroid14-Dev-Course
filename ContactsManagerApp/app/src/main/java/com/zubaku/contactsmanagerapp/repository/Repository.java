@@ -1,7 +1,10 @@
 package com.zubaku.contactsmanagerapp.repository;
 
+import android.app.Application;
 import android.os.Handler;
 import android.os.Looper;
+import androidx.lifecycle.LiveData;
+import com.zubaku.contactsmanagerapp.ContactDatabase;
 import com.zubaku.contactsmanagerapp.model.Contact;
 import com.zubaku.contactsmanagerapp.model.ContactDAO;
 import java.util.List;
@@ -16,8 +19,9 @@ public class Repository {
   // Used for updating the UI
   Handler handler;
 
-  public Repository(ContactDAO contactDAO) {
-    this.contactDAO = contactDAO;
+  public Repository(Application application) {
+    ContactDatabase contactDatabase = ContactDatabase.getInstance(application);
+    this.contactDAO = contactDatabase.getContactDAO();
     executorService = Executors.newSingleThreadExecutor();
     handler = new Handler(Looper.getMainLooper());
   }
@@ -36,7 +40,7 @@ public class Repository {
     executorService.execute(() -> contactDAO.delete(contact));
   }
 
-  public List<Contact> getAllContacts() {
+  public LiveData<List<Contact>> getAllContacts() {
     return contactDAO.getAllContacts();
   }
 }
