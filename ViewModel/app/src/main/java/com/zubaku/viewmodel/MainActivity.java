@@ -20,21 +20,20 @@ public class MainActivity extends AppCompatActivity {
     setContentView(R.layout.activity_main);
 
     mainBinding = DataBindingUtil.setContentView(this, R.layout.activity_main);
-    //    mainBinding.button.setOnClickListener(
-    //        v -> {
-    //          counter++;
-    //          mainBinding.textView2.setText(String.valueOf(counter));
-    //        });
-
     // If it exists -> returns the existing one
     viewModel = new ViewModelProvider(this).get(MyViewModel.class);
 
-    mainBinding.button.setOnClickListener(
-        v -> {
-          viewModel.increaseCounter();
-          mainBinding.textView2.setText(String.valueOf(viewModel.getCounter()));
-        });
+    // Will use data binding instead of setting it here
+    //    mainBinding.button.setOnClickListener(v -> viewModel.increaseCounter());
 
-    mainBinding.textView2.setText(String.valueOf(viewModel.getCounter()));
+    // Linking MainBinding with the ViewModel
+    mainBinding.setViewModel(viewModel);
+
+    // Observing the LiveData
+    viewModel
+        .getCounter()
+        // It knows when to stop observing data (when an activity dies e.x)
+        // to ensure there are no memory leaks
+        .observe(this, counter -> mainBinding.textView2.setText(String.valueOf(counter)));
   }
 }
