@@ -5,7 +5,7 @@ import androidx.room.Entity;
 import androidx.room.PrimaryKey;
 
 @Entity(tableName = "contacts_table")
-public class Contacts {
+public class Contact {
   @ColumnInfo(name = "contact_id")
   @PrimaryKey(autoGenerate = true)
   private int id;
@@ -16,13 +16,13 @@ public class Contacts {
   @ColumnInfo(name = "contact_email")
   private String email;
 
-  public Contacts(int id, String name, String email) {
+  public Contact(int id, String name, String email) {
     this.id = id;
     this.name = name;
     this.email = email;
   }
 
-  public Contacts() {}
+  public Contact() {}
 
   public int getId() {
     return id;
