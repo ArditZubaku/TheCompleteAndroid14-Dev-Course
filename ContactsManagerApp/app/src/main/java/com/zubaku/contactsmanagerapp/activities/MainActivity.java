@@ -52,9 +52,9 @@ public class MainActivity extends AppCompatActivity {
     // ViewModel
     ViewModel viewModel = new ViewModelProvider(this).get(ViewModel.class);
 
-    // Inserting a new contact (testing purposes)
-    //    Contact contact = new Contact("John", "john@gmail.com");
-    //    viewModel.addContact(contact);
+    //     Inserting a new contact (testing purposes)
+    Contact contact = new Contact("John", "john@gmail.com");
+    viewModel.addContact(contact);
 
     // Loading the data from the database
     viewModel
