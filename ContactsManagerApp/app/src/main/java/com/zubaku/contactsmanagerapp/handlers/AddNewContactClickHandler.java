@@ -6,14 +6,17 @@ import android.view.View;
 import android.widget.Toast;
 import com.zubaku.contactsmanagerapp.activities.MainActivity;
 import com.zubaku.contactsmanagerapp.model.Contact;
+import com.zubaku.contactsmanagerapp.viewmodel.ViewModel;
 
 public class AddNewContactClickHandler {
   Contact contact;
   Context context;
+  ViewModel viewModel;
 
-  public AddNewContactClickHandler(Contact contact, Context context) {
-    this.contact = contact;
+  public AddNewContactClickHandler(Context context, Contact contact, ViewModel viewModel) {
     this.context = context;
+    this.contact = contact;
+    this.viewModel = viewModel;
   }
 
   public void addNewContact(View view) {
@@ -23,8 +26,11 @@ public class AddNewContactClickHandler {
       // Current destination -> context
       // Next destination -> MainActivity
       Intent intent = new Intent(context, MainActivity.class);
-      intent.putExtra("Name", contact.getName());
-      intent.putExtra("Email", contact.getEmail());
+      //      intent.putExtra("Name", contact.getName());
+      //      intent.putExtra("Email", contact.getEmail());
+      Contact contactToAdd = new Contact(contact.getName(), contact.getEmail());
+
+      viewModel.addContact(contactToAdd);
 
       context.startActivity(intent);
     }
