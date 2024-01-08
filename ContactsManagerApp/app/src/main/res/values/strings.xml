@@ -2,4 +2,7 @@
     <string name="app_name">ContactsManagerApp</string>
     <string name="name">Name</string>
     <string name="email">email</string>
+    <string name="enter_name">Enter name</string>
+    <string name="enter_email">Enter email</string>
+    <string name="add_contact_to_database">Add contact to database</string>
 </resources>

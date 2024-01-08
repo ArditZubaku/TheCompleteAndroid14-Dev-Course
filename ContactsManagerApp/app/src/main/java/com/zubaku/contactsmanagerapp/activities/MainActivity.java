@@ -12,7 +12,7 @@ import com.zubaku.contactsmanagerapp.ContactDatabase;
 import com.zubaku.contactsmanagerapp.R;
 import com.zubaku.contactsmanagerapp.adapters.Adapter;
 import com.zubaku.contactsmanagerapp.databinding.ActivityMainBinding;
-import com.zubaku.contactsmanagerapp.handler.MainActivityClickHandler;
+import com.zubaku.contactsmanagerapp.handlers.MainActivityClickHandler;
 import com.zubaku.contactsmanagerapp.model.Contact;
 import com.zubaku.contactsmanagerapp.viewmodel.ViewModel;
 import java.util.ArrayList;
@@ -60,6 +60,8 @@ public class MainActivity extends AppCompatActivity {
         .observe(
             this,
             contacts -> {
+              contactArrayList.clear();
+
               for (Contact c : contacts) {
                 Log.v("TAG", c.getName());
                 contactArrayList.add(c);
@@ -68,7 +70,7 @@ public class MainActivity extends AppCompatActivity {
               // Tell the view that the dataset has changed so it updates the UI
               adapter.notifyDataSetChanged();
             });
-    ;
+
     // Initialize adapter
     adapter = new Adapter(contactArrayList);
 

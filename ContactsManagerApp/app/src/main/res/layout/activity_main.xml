@@ -8,7 +8,7 @@
 
         <variable
             name="clickHandler"
-            type="com.zubaku.contactsmanagerapp.handler.MainActivityClickHandler" />
+            type="com.zubaku.contactsmanagerapp.handlers.MainActivityClickHandler" />
     </data>
 
     <androidx.constraintlayout.widget.ConstraintLayout

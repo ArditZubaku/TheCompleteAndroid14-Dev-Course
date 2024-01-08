@@ -1,4 +1,4 @@
-package com.zubaku.contactsmanagerapp.handler;
+package com.zubaku.contactsmanagerapp.handlers;
 
 import android.content.Context;
 import android.content.Intent;
