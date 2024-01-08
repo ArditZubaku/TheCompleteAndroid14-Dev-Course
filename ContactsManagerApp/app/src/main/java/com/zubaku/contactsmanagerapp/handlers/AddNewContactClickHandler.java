@@ -26,8 +26,6 @@ public class AddNewContactClickHandler {
       // Current destination -> context
       // Next destination -> MainActivity
       Intent intent = new Intent(context, MainActivity.class);
-      //      intent.putExtra("Name", contact.getName());
-      //      intent.putExtra("Email", contact.getEmail());
       Contact contactToAdd = new Contact(contact.getName(), contact.getEmail());
 
       viewModel.addContact(contactToAdd);

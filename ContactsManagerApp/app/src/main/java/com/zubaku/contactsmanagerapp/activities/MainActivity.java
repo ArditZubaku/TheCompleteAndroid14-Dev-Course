@@ -3,9 +3,11 @@ package com.zubaku.contactsmanagerapp.activities;
 import android.annotation.SuppressLint;
 import android.os.Bundle;
 import android.util.Log;
+import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.databinding.DataBindingUtil;
 import androidx.lifecycle.ViewModelProvider;
+import androidx.recyclerview.widget.ItemTouchHelper;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import com.zubaku.contactsmanagerapp.ContactDatabase;
@@ -51,8 +53,8 @@ public class MainActivity extends AppCompatActivity {
     ViewModel viewModel = new ViewModelProvider(this).get(ViewModel.class);
 
     // Inserting a new contact (testing purposes)
-    Contact contact = new Contact("John", "john@gmail.com");
-    viewModel.addContact(contact);
+    //    Contact contact = new Contact("John", "john@gmail.com");
+    //    viewModel.addContact(contact);
 
     // Loading the data from the database
     viewModel
@@ -76,5 +78,26 @@ public class MainActivity extends AppCompatActivity {
 
     // Linking adapter to RecyclerView
     recyclerView.setAdapter(adapter);
+
+    // Swipe to delete
+    new ItemTouchHelper(
+            new ItemTouchHelper.SimpleCallback(0 /* no drag and drop*/, ItemTouchHelper.LEFT) {
+
+              @Override
+              public boolean onMove(
+                  @NonNull RecyclerView recyclerView,
+                  @NonNull RecyclerView.ViewHolder viewHolder,
+                  @NonNull RecyclerView.ViewHolder target) {
+                return false;
+              }
+
+              @Override
+              public void onSwiped(@NonNull RecyclerView.ViewHolder viewHolder, int direction) {
+                // If you swipe the item to the left
+                Contact c = contactArrayList.get(viewHolder.getAdapterPosition());
+                viewModel.deleteContact(c);
+              }
+            })
+        .attachToRecyclerView(recyclerView);
   }
 }
