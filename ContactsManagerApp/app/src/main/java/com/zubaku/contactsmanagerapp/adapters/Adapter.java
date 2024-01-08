@@ -14,6 +14,10 @@ import java.util.ArrayList;
 public class Adapter extends RecyclerView.Adapter<Adapter.ContactViewHolder> {
   private ArrayList<Contact> contacts;
 
+  public Adapter(ArrayList<Contact> contacts) {
+    this.contacts = contacts;
+  }
+
   @NonNull
   @Override
   public ContactViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {

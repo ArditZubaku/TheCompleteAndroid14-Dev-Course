@@ -3,7 +3,6 @@ package com.zubaku.contactsmanagerapp.handler;
 import android.content.Context;
 import android.content.Intent;
 import android.view.View;
-
 import com.zubaku.contactsmanagerapp.activities.AddNewContactActivity;
 
 public class MainActivityClickHandler {
