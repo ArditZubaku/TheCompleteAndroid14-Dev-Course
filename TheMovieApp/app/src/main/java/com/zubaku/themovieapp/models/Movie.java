@@ -1,7 +1,10 @@
 package com.zubaku.themovieapp.models;
 
+import android.widget.ImageView;
 import androidx.databinding.BaseObservable;
 import androidx.databinding.Bindable;
+import androidx.databinding.BindingAdapter;
+import com.bumptech.glide.Glide;
 import com.google.gson.annotations.Expose;
 import com.google.gson.annotations.SerializedName;
 import com.zubaku.themovieapp.BR;
@@ -21,6 +24,13 @@ public class Movie extends BaseObservable {
   @SerializedName("poster_path")
   @Expose
   private String posterPath;
+
+  //  Custom method on how to bind (set/update) the data
+  @BindingAdapter({"posterPath"})
+  public static void loadImage(ImageView imageView, String imageURL) {
+    String imagePath = "https://image.tmdb.org/t/p/w500" + imageURL;
+    Glide.with(imageView.getContext()).load(imagePath).into(imageView);
+  }
 
   @SerializedName("release_date")
   @Expose
