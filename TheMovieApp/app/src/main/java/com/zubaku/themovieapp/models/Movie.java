@@ -1,9 +1,14 @@
 package com.zubaku.themovieapp.models;
 
+import androidx.databinding.BaseObservable;
+import androidx.databinding.Bindable;
 import com.google.gson.annotations.Expose;
 import com.google.gson.annotations.SerializedName;
+import com.zubaku.themovieapp.BR;
 
-public class Movie {
+// Extending this class enables automatic data binding
+
+public class Movie extends BaseObservable {
 
   @SerializedName("id")
   @Expose
@@ -61,19 +66,25 @@ public class Movie {
     this.releaseDate = releaseDate;
   }
 
+  // Annotate it as bindable
+  @Bindable
   public String getTitle() {
     return title;
   }
 
   public void setTitle(String title) {
     this.title = title;
+    // Call notifyProperty on every setter method of bindable fields
+    notifyPropertyChanged(BR.title);
   }
 
+  @Bindable
   public Double getVoteAverage() {
     return voteAverage;
   }
 
   public void setVoteAverage(Double voteAverage) {
     this.voteAverage = voteAverage;
+    notifyPropertyChanged(BR.voteAverage);
   }
 }
