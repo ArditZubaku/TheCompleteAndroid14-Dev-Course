@@ -13,7 +13,7 @@ public class MainActivityViewModel extends AndroidViewModel {
   // AndroidViewModel -> used when viewModel class needs to access Android-specific components
   // (e.g. application context, resources, etc.)
 
-  private MovieRepository repository;
+  private final MovieRepository repository;
 
   public MainActivityViewModel(@NonNull Application application) {
     super(application);

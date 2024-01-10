@@ -1,6 +1,7 @@
 package com.zubaku.themovieapp.models.repositories;
 
 import android.app.Application;
+import android.widget.Toast;
 import androidx.annotation.NonNull;
 import androidx.lifecycle.MutableLiveData;
 import com.zubaku.themovieapp.R;
@@ -19,7 +20,7 @@ public class MovieRepository {
   // and manage data
 
   private ArrayList<Movie> movies = new ArrayList<>();
-  private MutableLiveData<List<Movie>> mutableLiveData = new MutableLiveData<>();
+  private final MutableLiveData<List<Movie>> mutableLiveData = new MutableLiveData<>();
   private Application application;
 
   public MovieRepository() {}
@@ -48,7 +49,11 @@ public class MovieRepository {
           }
 
           @Override
-          public void onFailure(@NonNull Call<Result> call, @NonNull Throwable t) {}
+          public void onFailure(@NonNull Call<Result> call, @NonNull Throwable t) {
+            Toast.makeText(
+                    application.getApplicationContext(), "Something went wrong", Toast.LENGTH_SHORT)
+                .show();
+          }
         });
 
     return mutableLiveData;
